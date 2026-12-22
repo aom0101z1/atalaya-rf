@@ -11,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --petrol: #0c3540;      /* the deep colour of the brand: hero, bands, footer */
-    --petrol-2: #124a58;
-    --night: #071f26;
+    --petrol: #13283a;      /* the deep colour of the brand: hero, bands, footer */
+    --petrol-2: #1d3b54;
+    --night: #0c131a;
     --paper: #ffffff;
     --fog: #eef3f4;
     --ink: #10242b;
@@ -149,6 +149,48 @@
     .hero .shade { background: linear-gradient(180deg, rgba(7,31,38,.55) 0%, rgba(7,31,38,.93) 62%); }
     .hero .note { position: static; padding: 0 22px 16px; }
   }
+  /* ------------------------------------------------ third pass: the simulation is the hero */
+  img { height: auto; }
+  h2 { font-stretch: 112%; }
+  .hero { background: var(--night); }
+  .hero .scene { position: absolute; top: 0; right: 0; bottom: 0; width: 66%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%); mask-image: linear-gradient(90deg, transparent 0, #000 34%); }
+  .hero .scene img, .hero .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .wrap { min-height: min(84vh, 760px); justify-content: center; padding-top: 72px; padding-bottom: 96px; }
+  .hero h1 { font-size: clamp(42px, 5.2vw, 80px); font-stretch: 118%; line-height: 1; max-width: 9ch; text-wrap: balance; }
+  .hero p { max-width: 30ch; text-shadow: 0 1px 14px rgba(12,19,26,.9); }
+  .hero .note { left: 0; right: 0; bottom: 0; padding: 10px 32px; text-align: right; background: linear-gradient(90deg, transparent 30%, rgba(12,19,26,.82) 60%); color: #c5d0da; }
+  .ring { stroke-opacity: .95; }
+
+  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 52px; }
+  .versus figure { margin: 0; background: var(--night); }
+  .versus img { width: 100%; }
+  .versus figcaption { padding: 22px 26px 26px; border-top: 4px solid #e5534b; }
+  .versus figure + figure figcaption { border-top-color: #3f9e75; }
+  .versus dl { display: flex; gap: 40px; margin: 14px 0 0; }
+  .versus dt { font-stretch: 120%; font-weight: 800; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .versus dd { margin: 6px 0 0; color: #b9c7d3; font-size: 16px; max-width: 16ch; line-height: 1.35; }
+  .key { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 0; padding: 0; font-size: 15px; color: #d3dde6; }
+  .key i { display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px; }
+  .dark .fine { font-size: 14px; color: #9fb0bf; margin-top: 14px; max-width: 110ch; }
+  .dark .lede { color: #c6d3de; }
+
+  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+  .status article { background: #fff; padding: 28px 30px 30px; border-top: 4px solid var(--petrol); }
+  .status h3 { display: flex; align-items: center; gap: 12px; }
+  .status h3 i { width: 14px; height: 14px; flex: none; }
+  .status ul { margin: 16px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 17px; }
+  .status li { margin: 8px 0; }
+  .tile > img { object-position: 55% 50%; }
+
+  @media (max-width: 980px) {
+    .hero .scene { position: relative; width: 100%; height: 300px; -webkit-mask-image: none; mask-image: none; }
+    .hero .wrap { min-height: 0; padding-top: 34px; padding-bottom: 20px; }
+    .hero p { max-width: 40ch; }
+    .hero .note { position: static; text-align: left; background: none; padding: 0 22px 22px; }
+    .versus, .status { grid-template-columns: 1fr; }
+    .versus dl { gap: 28px; }
+  }
 </style>
 </head>
 <body>
@@ -156,7 +198,7 @@
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Atalaya RF, inicio">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#0c3540"/><path d="M12 28V15l-2-2V9h3v2h2.5V9h3v2H21V9h3v4l-2 2v13z" fill="#fff"/><rect x="15.4" y="21" width="3.2" height="7" fill="#0c3540"/><path d="M5 9.500a12 12 0 0 1 3-4.500M29 9.500a12 12 0 0 0-3-4.500" fill="none" stroke="#f0a224" stroke-width="2" stroke-linecap="square"/></svg>
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#13283a"/><path d="M12 28V15l-2-2V9h3v2h2.5V9h3v2H21V9h3v4l-2 2v13z" fill="#fff"/><rect x="15.4" y="21" width="3.2" height="7" fill="#13283a"/><path d="M5 9.500a12 12 0 0 1 3-4.500M29 9.500a12 12 0 0 0-3-4.500" fill="none" stroke="#f0a224" stroke-width="2" stroke-linecap="square"/></svg>
       Atalaya RF
     </a>
     <nav aria-label="Secciones">
@@ -172,29 +214,19 @@
 
 <main id="inicio">
 <div class="hero">
-  <!-- A prison plan seen from above: sensors on the wall hear a phone and the three circles meet where it is. Invented layout. -->
-  <svg class="scene" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="1440" height="780" fill="#071f26"/>
-    <g fill="#0d2e37">
-      <rect x="640" y="40" width="120" height="70"/><rect x="780" y="30" width="90" height="80"/><rect x="890" y="44" width="150" height="62"/><rect x="1060" y="36" width="110" height="76"/><rect x="1190" y="48" width="170" height="60"/>
-      <rect x="1290" y="170" width="120" height="96"/><rect x="1300" y="290" width="100" height="120"/><rect x="1286" y="436" width="130" height="90"/><rect x="1304" y="548" width="96" height="110"/>
-      <rect x="620" y="690" width="140" height="70"/><rect x="784" y="696" width="100" height="64"/><rect x="906" y="686" width="160" height="80"/><rect x="1090" y="694" width="120" height="66"/>
-      <rect x="560" y="170" width="70" height="120"/><rect x="548" y="320" width="84" height="100"/><rect x="566" y="450" width="64" height="150"/>
-    </g>
-    <g stroke="#15414c" stroke-width="10" fill="none"><path d="M520 140H1440M520 660H1440M660 0V780M1260 0V780"/></g>
-    <polygon points="700,176 1218,164 1232,624 706,630" fill="#0a2a33" stroke="#e8f1f3" stroke-width="3"/>
-    <g fill="#103c47" stroke="#2c6370" stroke-width="1.5">
-      <rect x="740" y="210" width="430" height="74"/><rect x="740" y="520" width="430" height="74"/><rect x="740" y="306" width="86" height="192"/><rect x="1084" y="306" width="86" height="192"/><rect x="900" y="352" width="110" height="100"/>
-    </g>
-    <g fill="none" stroke="#f0a224" stroke-width="2">
-      <circle class="ring"   cx="700"  cy="176" r="436"/>
-      <circle class="ring b" cx="1218" cy="164" r="356"/>
-      <circle class="ring c" cx="1232" cy="624" r="233"/>
-    </g>
-    <g fill="#e8f1f3"><circle cx="700" cy="176" r="6"/><circle cx="1218" cy="164" r="6"/><circle cx="1232" cy="624" r="6"/><circle cx="706" cy="630" r="6"/><circle cx="960" cy="170" r="6"/><circle cx="968" cy="627" r="6"/></g>
-    <g class="fix"><circle cx="1070" cy="462" r="26" fill="none" stroke="#f0a224" stroke-width="2"/><circle cx="1070" cy="462" r="8" fill="#f0a224"/></g>
-  </svg>
-  <div class="shade"></div>
+  <div class="scene">
+    <img src="img/simulacion_3d.jpg" alt="Simulación en tres dimensiones de un penal ficticio: azul dentro del muro, rojo en los edificios vecinos" width="1295" height="786">
+    <!-- same box and same crop as the picture, so the circles stay on the wall corners -->
+    <svg viewBox="0 0 1295 786" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#ffd27a" stroke-width="2.5">
+        <circle class="ring"   cx="263" cy="406" r="498"/>
+        <circle class="ring b" cx="516" cy="152" r="370"/>
+        <circle class="ring c" cx="778" cy="612" r="183"/>
+      </g>
+      <g fill="#fff" stroke="#0c131a" stroke-width="2"><circle cx="263" cy="406" r="7"/><circle cx="516" cy="152" r="7"/><circle cx="778" cy="612" r="7"/><circle cx="947" cy="312" r="7"/></g>
+      <g class="fix"><circle cx="760" cy="430" r="24" fill="none" stroke="#ffd27a" stroke-width="3"/><circle cx="760" cy="430" r="8" fill="#ffd27a" stroke="#0c131a" stroke-width="2"/></g>
+    </svg>
+  </div>
   <div class="wrap">
     <h1>Ver sin interferir</h1>
     <p>Detección y localización pasiva por radio. Nuestro primer trabajo: que un celular de contrabando dentro de una cárcel quede sin servicio y ubicado, sin tocar la señal de los vecinos.</p>
@@ -203,7 +235,7 @@
       <a class="more" href="#enfoque">Cómo funciona</a>
     </div>
   </div>
-  <div class="note">Ilustración. La planta es inventada.</div>
+  <div class="note">Simulación sobre un penal ficticio. Azul: adentro gana la señal del sistema. Rojo: afuera gana la del operador.</div>
 </div>
 
 <section id="problema">
@@ -229,17 +261,17 @@
     <p class="lede" style="margin-top:22px">Somos independientes de los fabricantes, para que la decisión de comprar e instalar se tome con datos y no con un catálogo.</p>
     <div class="services">
       <article>
-        <svg viewBox="0 0 54 54" fill="none" stroke="#0c3540" stroke-width="2.4" aria-hidden="true"><path d="M6 46V16l14-8 14 8v30z"/><path d="M34 46V26h14v20z"/><path d="M14 46V34h8v12"/><circle cx="41" cy="14" r="3" fill="#f0a224" stroke="none"/><path d="M36 9a8 8 0 0 1 10 0M33 5a13 13 0 0 1 16 0" stroke="#f0a224"/></svg>
+        <svg viewBox="0 0 54 54" fill="none" stroke="#13283a" stroke-width="2.4" aria-hidden="true"><path d="M6 46V16l14-8 14 8v30z"/><path d="M34 46V26h14v20z"/><path d="M14 46V34h8v12"/><circle cx="41" cy="14" r="3" fill="#f0a224" stroke="none"/><path d="M36 9a8 8 0 0 1 10 0M33 5a13 13 0 0 1 16 0" stroke="#f0a224"/></svg>
         <h3>Estudio de radio por establecimiento</h3>
         <p>Dónde irían antenas y sensores, cuál es la banda difícil y qué pasa en cada edificio vecino, piso por piso.</p>
       </article>
       <article>
-        <svg viewBox="0 0 54 54" fill="none" stroke="#0c3540" stroke-width="2.4" aria-hidden="true"><path d="M6 46h42M6 46V8"/><path d="M10 36l9-10 8 6 9-16 10 8" stroke="#f0a224"/><path d="M10 40h36" stroke-dasharray="3 4"/></svg>
+        <svg viewBox="0 0 54 54" fill="none" stroke="#13283a" stroke-width="2.4" aria-hidden="true"><path d="M6 46h42M6 46V8"/><path d="M10 36l9-10 8 6 9-16 10 8" stroke="#f0a224"/><path d="M10 40h36" stroke-dasharray="3 4"/></svg>
         <h3>Línea base y medición</h3>
         <p>Medimos la señal de los operadores alrededor del penal antes y después, con indicadores definidos de antemano.</p>
       </article>
       <article>
-        <svg viewBox="0 0 54 54" fill="none" stroke="#0c3540" stroke-width="2.4" aria-hidden="true"><path d="M12 6h22l10 10v32H12z"/><path d="M34 6v10h10"/><path d="M19 30l6 6 11-13" stroke="#f0a224" stroke-width="3"/></svg>
+        <svg viewBox="0 0 54 54" fill="none" stroke="#13283a" stroke-width="2.4" aria-hidden="true"><path d="M12 6h22l10 10v32H12z"/><path d="M34 6v10h10"/><path d="M19 30l6 6 11-13" stroke="#f0a224" stroke-width="3"/></svg>
         <h3>Evaluación independiente</h3>
         <p>Revisamos una propuesta de acceso gestionado, o una instalación que ya existe, con herramienta propia y sin conflicto de interés.</p>
       </article>
@@ -248,15 +280,33 @@
 </section>
 
 <section class="dark">
-  <div class="wrap compare">
-    <div>
-      <h2>Por qué no un inhibidor</h2>
-      <p class="lede" style="margin-top:22px">En la simulación, cuatro inhibidores potentes necesitan tanta potencia para llegar a la última celda que dejan sin servicio a buena parte de los edificios vecinos. El acceso gestionado usa muchas antenas de muy baja potencia, y el barrio sigue en su red.</p>
+  <div class="wrap">
+    <h2>Por qué no un inhibidor</h2>
+    <p class="lede" style="margin-top:22px">Para llegar a la última celda, unos pocos inhibidores potentes necesitan tanta potencia que se llevan por delante al barrio. El acceso gestionado usa muchas antenas de muy baja potencia.</p>
+    <div class="versus">
+      <figure>
+        <img src="img/inhibidores.jpg" alt="Mapa en tres dimensiones: los edificios alrededor del penal aparecen en rojo y naranja" loading="lazy" width="1015" height="767">
+        <figcaption>
+          <h3>Cuatro inhibidores potentes</h3>
+          <dl><div><dt>82</dt><dd>edificios vecinos sin servicio</dd></div><div><dt>85</dt><dd>con servicio degradado</dd></div></dl>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/acceso.jpg" alt="El mismo mapa con acceso gestionado: los edificios vecinos aparecen en verde" loading="lazy" width="1015" height="767">
+        <figcaption>
+          <h3>Acceso gestionado</h3>
+          <dl><div><dt>0</dt><dd>edificios vecinos sin servicio</dd></div><div><dt>1</dt><dd>con servicio degradado</dd></div></dl>
+        </figcaption>
+      </figure>
     </div>
-    <figure>
-      <img src="img/comparacion.jpg" alt="Dos mapas de la misma zona: a la izquierda el efecto de cuatro inhibidores sobre los edificios vecinos, a la derecha el acceso gestionado" loading="lazy" width="1500" height="817">
-      <figcaption>Simulación a 700 MHz. Rojo: edificios sin servicio. Naranja: servicio degradado.</figcaption>
-    </figure>
+    <ul class="key">
+      <li><i style="background:#e5534b"></i>Vecinos sin servicio</li>
+      <li><i style="background:#f0a03c"></i>Servicio degradado</li>
+      <li><i style="background:#f6e29a"></i>Interferencia sobre el criterio</li>
+      <li><i style="background:#3f9e75"></i>Vecinos sin efecto</li>
+      <li><i style="background:#5d6b85"></i>Interior del penal</li>
+    </ul>
+    <p class="fine">Simulación a 700 MHz sobre 189 edificios evaluados, con la señal del operador calibrada con mediciones reales. El acceso gestionado está en su peor caso, a plena carga. El montaje de inhibidores es un ejemplo, no la instalación de ningún penal.</p>
   </div>
 </section>
 
@@ -274,20 +324,14 @@
 </section>
 
 <section id="estado" class="fog">
-  <div class="wrap ledger">
-    <div>
-      <h2>En qué estado está, dicho claro</h2>
-      <p class="lede" style="margin-top:22px">Hoy es un prototipo en simulación, calibrado con una medición real.</p>
-      <dl>
-        <div><dt><i style="background:#2f8f6b"></i>Hecho</dt><dd>Simulador de cobertura en 2D y 3D sobre la planta de un penal. Red celular virtual en 5G, 4G y 2G con teléfonos virtuales. Centro de control con alertas, casos y auditoría.</dd></div>
-        <div><dt><i style="background:#2a7fb8"></i>Medido</dt><dd>La señal real de un operador alrededor de un penal urbano, en un recorrido a pie. Con esa medida se calibró la simulación.</dd></div>
-        <div><dt><i style="background:#f0a224"></i>Pendiente</dt><dd>Medir a los demás operadores. Teléfonos reales en un laboratorio blindado. Un piloto con un operador aliado y los permisos de espectro del caso.</dd></div>
-      </dl>
+  <div class="wrap">
+    <h2>En qué estado está, dicho claro</h2>
+    <p class="lede" style="margin-top:22px">Hoy es un prototipo en simulación, calibrado con una medición real.</p>
+    <div class="status">
+      <article><h3><i style="background:#2f8f6b"></i>Hecho</h3><ul><li>Simulador de cobertura en 2D y 3D sobre la planta de un penal</li><li>Red celular virtual en 5G, 4G y 2G con teléfonos virtuales</li><li>Centro de control con alertas, casos y auditoría</li></ul></article>
+      <article><h3><i style="background:#2a7fb8"></i>Medido</h3><ul><li>La señal real de un operador alrededor de un penal urbano, en un recorrido a pie</li><li>Con esa medida se calibró la simulación</li></ul></article>
+      <article><h3><i style="background:#f0a224"></i>Pendiente</h3><ul><li>Medir a los demás operadores</li><li>Teléfonos reales en un laboratorio blindado</li><li>Un piloto con un operador aliado y los permisos de espectro del caso</li></ul></article>
     </div>
-    <figure>
-      <img src="img/simulacion_3d.jpg" alt="Vista en tres dimensiones de la simulación: azul dentro del penal, rojo en los edificios vecinos" loading="lazy" width="1295" height="844">
-      <figcaption>Simulación sobre un penal ficticio. Azul: adentro gana la señal del sistema. Rojo: afuera gana la del operador.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -310,11 +354,11 @@
     <h2>Líneas de trabajo</h2>
     <div class="lines">
       <article class="tile">
-        <img src="img/simulacion_3d.jpg" alt="" loading="lazy">
+        <img src="img/acceso.jpg" alt="" loading="lazy">
         <div><h3>Celulares en cárceles</h3><p>La línea principal: acceso gestionado, localización y contención hacia el barrio.</p></div>
       </article>
       <article class="tile">
-        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="440" fill="#0c3540"/><g fill="none" stroke="#2c6370" stroke-width="1.5"><path d="M-40 150Q200 20 440 150M-40 210Q200 80 440 210M-40 270Q200 140 440 270"/></g><g fill="#f0a224"><rect x="96" y="84" width="16" height="8"/><rect x="286" y="96" width="16" height="8"/><rect x="190" y="60" width="16" height="8"/></g><g stroke="#f0a224" stroke-width="1.5" stroke-dasharray="4 6" fill="none"><path d="M104 92L196 300M198 68L200 300M294 104L204 300"/></g><path d="M170 312a30 12 0 0 0 60 0z" fill="#e8f1f3"/><path d="M200 312v34" stroke="#e8f1f3" stroke-width="4"/></svg>
+        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="440" fill="#13283a"/><g fill="none" stroke="#2c6370" stroke-width="1.5"><path d="M-40 150Q200 20 440 150M-40 210Q200 80 440 210M-40 270Q200 140 440 270"/></g><g fill="#f0a224"><rect x="96" y="84" width="16" height="8"/><rect x="286" y="96" width="16" height="8"/><rect x="190" y="60" width="16" height="8"/></g><g stroke="#f0a224" stroke-width="1.5" stroke-dasharray="4 6" fill="none"><path d="M104 92L196 300M198 68L200 300M294 104L204 300"/></g><path d="M170 312a30 12 0 0 0 60 0z" fill="#e8f1f3"/><path d="M200 312v34" stroke="#e8f1f3" stroke-width="4"/></svg>
         <div><h3>Internet satelital</h3><p>No pasa por la red celular. Estudiamos cómo detectar su wifi, dónde podría funcionar una antena y qué pedirle al operador satelital.</p></div>
       </article>
       <article class="tile">
