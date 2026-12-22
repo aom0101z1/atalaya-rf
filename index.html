@@ -191,6 +191,15 @@
     .versus, .status { grid-template-columns: 1fr; }
     .versus dl { gap: 28px; }
   }
+  /* cifras: la columna del número toma el ancho del número más largo */
+  .figures { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 36px; }
+  .figures div { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 30px 0; }
+  .figures b { white-space: nowrap; font-size: clamp(40px, 4.2vw, 60px); }
+  .figures span { font-size: 17px; line-height: 1.5; max-width: 34ch; }
+  @media (max-width: 980px) {
+    .figures { display: block; }
+    .figures div { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
+  }
 </style>
 </head>
 <body>
