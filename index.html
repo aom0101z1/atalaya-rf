@@ -200,6 +200,25 @@
     .figures { display: block; }
     .figures div { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
   }
+  /* repaso general */
+  h2, h3 { text-wrap: balance; }
+  .services { column-gap: 0; grid-template-rows: auto auto 1fr; }
+  .services article { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding: 34px 36px 12px; }
+  .services article:first-child { padding-left: 0; }
+  .services article:last-child { padding-right: 0; }
+  .services article + article { padding-left: 36px; }
+  .services h3 { align-self: start; }
+  .tile { min-height: 0; padding: 0; justify-content: flex-start; background: var(--petrol); border-bottom: 3px solid var(--signal); }
+  .tile > img, .tile > svg { position: static; width: 100%; height: 250px; object-fit: cover; display: block; flex: none; }
+  .tile::after { content: none; }
+  .tile > div { padding: 26px 28px 32px; }
+  .tile small { margin-bottom: 14px; }
+  @media (max-width: 980px) {
+    .services { grid-template-rows: none; }
+    .services article, .services article + article, .services article:first-child, .services article:last-child { display: block; padding: 26px 0; }
+    .tile { min-height: 0; }
+    .tile > img, .tile > svg { height: 210px; }
+  }
 </style>
 </head>
 <body>
@@ -352,7 +371,7 @@
       <li><b>Sensores que solo reciben</b><span>Miden energía y tiempo. No leen llamadas, mensajes ni identidades del aire.</span></li>
       <li><b>Con los operadores</b><span>El acceso gestionado se hace con ellos, no suplantándolos.</span></li>
       <li><b>Nada al aire sin permiso</b><span>Las pruebas con radio se hacen en simulación o dentro de un recinto blindado.</span></li>
-      <li><b>Las emergencias pasan</b><span>Siempre.</span></li>
+      <li><b>Las emergencias pasan</b><span>Siempre, también desde un equipo bloqueado.</span></li>
       <li><b>Cifras con su origen</b><span>Lo simulado se llama simulación. No prometemos precisión que no hemos medido.</span></li>
     </ul>
   </div>
@@ -367,11 +386,11 @@
         <div><h3>Celulares en cárceles</h3><p>La línea principal: acceso gestionado, localización y contención hacia el barrio.</p></div>
       </article>
       <article class="tile">
-        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="440" fill="#13283a"/><g fill="none" stroke="#2c6370" stroke-width="1.5"><path d="M-40 150Q200 20 440 150M-40 210Q200 80 440 210M-40 270Q200 140 440 270"/></g><g fill="#f0a224"><rect x="96" y="84" width="16" height="8"/><rect x="286" y="96" width="16" height="8"/><rect x="190" y="60" width="16" height="8"/></g><g stroke="#f0a224" stroke-width="1.5" stroke-dasharray="4 6" fill="none"><path d="M104 92L196 300M198 68L200 300M294 104L204 300"/></g><path d="M170 312a30 12 0 0 0 60 0z" fill="#e8f1f3"/><path d="M200 312v34" stroke="#e8f1f3" stroke-width="4"/></svg>
+        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="400" height="440" fill="#13283a"/><g fill="none" stroke="#2c6370" stroke-width="1.5"><path d="M-40 150Q200 20 440 150M-40 210Q200 80 440 210M-40 270Q200 140 440 270"/></g><g fill="#f0a224"><rect x="96" y="84" width="16" height="8"/><rect x="286" y="96" width="16" height="8"/><rect x="190" y="60" width="16" height="8"/></g><g stroke="#f0a224" stroke-width="1.5" stroke-dasharray="4 6" fill="none"><path d="M104 92L196 300M198 68L200 300M294 104L204 300"/></g><path d="M170 312a30 12 0 0 0 60 0z" fill="#e8f1f3"/><path d="M200 312v34" stroke="#e8f1f3" stroke-width="4"/></svg>
         <div><h3>Internet satelital</h3><p>No pasa por la red celular. Estudiamos cómo detectar su wifi, dónde podría funcionar una antena y qué pedirle al operador satelital.</p></div>
       </article>
       <article class="tile">
-        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="440" fill="#0a2a33"/><path d="M-10 250L150 236L410 262V440H-10z" fill="#0d2e37"/><path d="M-10 250L150 236L410 262" stroke="#e8f1f3" stroke-width="2.5" fill="none"/><path d="M40 60Q170 40 232 132" stroke="#f0a224" stroke-width="2" stroke-dasharray="5 7" fill="none"/><g stroke="#e8f1f3" stroke-width="3" fill="none" stroke-linecap="round"><path d="M216 122l32 20M248 122l-32 20"/><path d="M206 120h20M238 120h20M206 144h20M238 144h20"/></g><circle cx="232" cy="132" r="5" fill="#f0a224"/><g fill="none" stroke="#f0a224" stroke-width="1.5"><circle cx="232" cy="132" r="26"/><circle cx="232" cy="132" r="48" opacity=".5"/></g><g fill="#e8f1f3"><circle cx="150" cy="236" r="5"/><circle cx="330" cy="254" r="5"/><circle cx="30" cy="247" r="5"/></g></svg>
+        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="400" height="440" fill="#0a2a33"/><path d="M-10 250L150 236L410 262V440H-10z" fill="#0d2e37"/><path d="M-10 250L150 236L410 262" stroke="#e8f1f3" stroke-width="2.5" fill="none"/><path d="M40 60Q170 40 232 132" stroke="#f0a224" stroke-width="2" stroke-dasharray="5 7" fill="none"/><g stroke="#e8f1f3" stroke-width="3" fill="none" stroke-linecap="round"><path d="M216 122l32 20M248 122l-32 20"/><path d="M206 120h20M238 120h20M206 144h20M238 144h20"/></g><circle cx="232" cy="132" r="5" fill="#f0a224"/><g fill="none" stroke="#f0a224" stroke-width="1.5"><circle cx="232" cy="132" r="26"/><circle cx="232" cy="132" r="48" opacity=".5"/></g><g fill="#e8f1f3"><circle cx="150" cy="236" r="5"/><circle cx="330" cy="254" r="5"/><circle cx="30" cy="247" r="5"/></g></svg>
         <div><small>En preparación</small><h3>Drones</h3><p>Detección y localización pasiva de drones y de su piloto sobre cárceles e infraestructura crítica. Solo detección.</p></div>
       </article>
     </div>
