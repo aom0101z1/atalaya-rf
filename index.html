@@ -99,6 +99,8 @@
   .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: var(--rule); }
   .steps li { counter-increment: n; padding-right: 30px; position: relative; }
   .steps li::before { content: counter(n); position: relative; display: grid; place-items: center; width: 48px; height: 48px; background: var(--petrol); color: #fff; font-weight: 700; font-stretch: 120%; font-size: 20px; margin-bottom: 22px; }
+  section.flow { padding: 56px 0 30px; }
+  .flow .steps { margin-top: 0; }
   .steps p { color: var(--ink-2); margin-top: 8px; font-size: 17px; }
 
   .ledger { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: center; }
@@ -279,7 +281,7 @@
     <p>Investigación aplicada en detección y localización pasiva por radio. Nuestro primer programa: que un celular de contrabando dentro de una cárcel quede sin servicio y ubicado, sin tocar la señal de los vecinos.</p>
     <div class="row">
       <a class="cta" href="#contacto">Ver la plataforma en una llamada</a>
-      <a class="more" href="#enfoque">Cómo funciona</a>
+      <a class="more" href="#servicios">Qué hacemos</a>
     </div>
   </div>
   <div class="note">Simulación sobre un penal ficticio. Azul: adentro gana la señal del sistema. Rojo: afuera gana la del operador.</div>
@@ -357,15 +359,13 @@
   </div>
 </section>
 
-<section id="enfoque">
+<section id="enfoque" class="flow">
   <div class="wrap">
-    <h2>Cómo funciona el acceso gestionado</h2>
-    <p class="lede" style="margin-top:22px">Es un enfoque que ya se usa en otros países. No lo inventamos: lo adaptamos a cárceles urbanas, rodeadas de casas.</p>
     <ol class="steps">
-      <li><h3>Captar</h3><p>Antenas de muy baja potencia dentro del penal. El celular de adentro se conecta a ellas; el del vecino sigue en su red.</p></li>
-      <li><h3>Decidir</h3><p>El personal autorizado y las llamadas de emergencia pasan. El resto queda conectado, sin servicio.</p></li>
-      <li><h3>Ubicar</h3><p>Sensores que solo reciben ubican el equipo por pabellón, sin leer contenido ni identidades del aire.</p></li>
-      <li><h3>Registrar</h3><p>Equipo, línea, lugar y hora, en un registro que no se puede alterar sin dejar rastro.</p></li>
+      <li><h3>Captamos</h3></li>
+      <li><h3>Permitimos el acceso o no</h3></li>
+      <li><h3>Ubicamos los equipos</h3></li>
+      <li><h3>Registramos los movimientos</h3></li>
     </ol>
   </div>
 </section>
