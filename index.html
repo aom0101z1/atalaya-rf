@@ -6,6 +6,8 @@
 <title>Atalaya RF | Detección y localización pasiva por radio</title>
 <meta name="description" content="Investigación aplicada en radiofrecuencia: control de celulares de contrabando en cárceles sin afectar a los vecinos, internet satelital y alerta temprana de drones. Programa en curso, con plataforma propia.">
 <link rel="canonical" href="https://atalayarf.com/">
+<link rel="alternate" hreflang="es" href="https://atalayarf.com/">
+<link rel="alternate" hreflang="en" href="https://atalayarf.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://atalayarf.com/">
 <meta property="og:title" content="Atalaya RF | Detección y localización pasiva por radio">
@@ -48,6 +50,8 @@
   .bar nav { display: flex; gap: 30px; margin-left: auto; }
   .bar nav a { text-decoration: none; font-weight: 500; font-size: 16px; padding: 24px 0; border-bottom: 3px solid transparent; }
   .bar nav a:hover { border-bottom-color: var(--signal); }
+  .bar .lang { font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid var(--ink); padding: 6px 10px; margin-right: -16px; }
+  .bar .lang:hover { background: var(--ink); color: var(--paper); }
   .cta { display: inline-block; background: var(--signal); color: #231600; font-weight: 700; font-stretch: 110%; text-decoration: none; padding: 13px 24px; }
   .cta:hover { background: #ffb53d; }
 
@@ -140,7 +144,12 @@
     body { font-size: 17px; }
     .wrap { padding: 0 22px; }
     .bar nav { display: none; }
-    .bar .cta { margin-left: auto; padding: 10px 16px; }
+    .bar .wrap { gap: 12px; }
+    .bar .logo, .bar .cta { white-space: nowrap; }
+    .bar .lang { margin-left: auto; margin-right: 0; }
+    .bar .cta { padding: 10px 12px; font-size: 15px; }
+    .bar .logo { font-size: 18px; gap: 8px; }
+    .bar .lang { padding: 5px 8px; }
     section { padding: 68px 0; }
     .split, .compare, .ledger, footer .cols { grid-template-columns: 1fr; gap: 36px; }
     .services, .rules, .lines, .steps { grid-template-columns: 1fr; }
@@ -245,6 +254,7 @@
       <a href="#estado">Avance</a>
       <a href="#lineas">Líneas de trabajo</a>
     </nav>
+    <a class="lang" href="en/" lang="en" aria-label="English version">EN</a>
     <a class="cta" href="#contacto">Hablemos</a>
   </div>
 </header>
