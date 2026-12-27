@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atalaya RF | Detección y localización pasiva por radio</title>
-<meta name="description" content="Investigación aplicada en radiofrecuencia: control de celulares de contrabando en cárceles sin afectar a los vecinos. Prototipo en simulación.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Investigación aplicada en radiofrecuencia: control de celulares de contrabando en cárceles sin afectar a los vecinos, internet satelital y alerta temprana de drones. Programa en curso, con plataforma propia.">
+<link rel="canonical" href="https://atalayarf.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atalayarf.com/">
+<meta property="og:title" content="Atalaya RF | Detección y localización pasiva por radio">
+<meta property="og:description" content="Investigación aplicada en radiofrecuencia: celulares de contrabando en cárceles sin afectar a los vecinos, internet satelital y alerta temprana de drones.">
+<meta property="og:image" content="https://atalayarf.com/img/simulacion_3d.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
@@ -175,6 +180,10 @@
   .dark .fine { font-size: 14px; color: #9fb0bf; margin-top: 14px; max-width: 110ch; }
   .dark .lede { color: #c6d3de; }
 
+  .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; margin-top: 52px; border-top: 2px solid var(--ink); }
+  .work article { padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
+  .work p { color: var(--ink-2); margin-top: 8px; }
+  @media (max-width: 820px) { .work { grid-template-columns: 1fr; } }
   .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
   .status article { background: #fff; padding: 28px 30px 30px; border-top: 4px solid var(--petrol); }
   .status h3 { display: flex; align-items: center; gap: 12px; }
@@ -232,8 +241,8 @@
     <nav aria-label="Secciones">
       <a href="#problema">El problema</a>
       <a href="#servicios">Qué hacemos</a>
-      <a href="#enfoque">Cómo funciona</a>
-      <a href="#estado">Estado</a>
+      <a href="#plataforma">La plataforma</a>
+      <a href="#estado">Avance</a>
       <a href="#lineas">Líneas de trabajo</a>
     </nav>
     <a class="cta" href="#contacto">Hablemos</a>
@@ -257,9 +266,9 @@
   </div>
   <div class="wrap">
     <h1>Ver sin interferir</h1>
-    <p>Detección y localización pasiva por radio. Nuestro primer trabajo: que un celular de contrabando dentro de una cárcel quede sin servicio y ubicado, sin tocar la señal de los vecinos.</p>
+    <p>Investigación aplicada en detección y localización pasiva por radio. Nuestro primer programa: que un celular de contrabando dentro de una cárcel quede sin servicio y ubicado, sin tocar la señal de los vecinos.</p>
     <div class="row">
-      <a class="cta" href="#contacto">Ver el prototipo en una llamada</a>
+      <a class="cta" href="#contacto">Ver la plataforma en una llamada</a>
       <a class="more" href="#enfoque">Cómo funciona</a>
     </div>
   </div>
@@ -351,14 +360,31 @@
   </div>
 </section>
 
+<section id="plataforma">
+  <div class="wrap">
+    <h2>Una plataforma propia, construida y probada</h2>
+    <p class="lede" style="margin-top:22px">Lo que afirmamos sale de una herramienta que corre hoy y que mostramos en vivo. Esto es lo que ya hace.</p>
+    <div class="work">
+      <article><h3>Cobertura y contención</h3><p>Dónde gana la señal del sistema y dónde la del operador, edificio por edificio y piso por piso, en las seis bandas móviles del país y para los tres operadores nacionales.</p></article>
+      <article><h3>Red celular completa</h3><p>Núcleo de red y teléfonos virtuales en 5G, 4G y 2G: el personal autorizado pasa, el equipo no autorizado queda sin servicio y la llamada de emergencia sale.</p></article>
+      <article><h3>Localización por pabellón</h3><p>Sensores que solo reciben ubican el equipo y dicen con qué confianza. En la corrida de demostración, 48 de 48 equipos quedaron en el pabellón correcto.</p></article>
+      <article><h3>Centro de control</h3><p>Alertas en vivo, casos con plazo, la solicitud de bloqueo lista para el operador y una vista nacional que ordena varios establecimientos por lo que necesita atención.</p></article>
+      <article><h3>Integridad</h3><p>Dos personas para cada autorización, una de ellas externa, y un registro encadenado que delata cualquier borrado. Las señales que produce son pistas para un inspector, no pruebas contra nadie.</p></article>
+      <article><h3>Incertidumbre a la vista</h3><p>Cada diseño se sortea cien veces con muros y redes distintos, y se dice en cuántos de esos casos no se afecta a ningún vecino. La banda difícil queda señalada, no escondida.</p></article>
+      <article><h3>Varios establecimientos</h3><p>Seis penales modelados con el mismo método, urbanos y rurales, con el relieve del terreno: uno con mediciones de campo y cinco como estudio de escritorio.</p></article>
+      <article><h3>Equipos reales</h3><p>Una base de más de cien productos del mercado comparados con lo que la simulación exige, y solicitudes de cotización que salen del diseño, sin compromiso con ningún fabricante.</p></article>
+    </div>
+  </div>
+</section>
+
 <section id="estado" class="fog">
   <div class="wrap">
-    <h2>En qué estado está, dicho claro</h2>
-    <p class="lede" style="margin-top:22px">Hoy es un prototipo en simulación, calibrado con una medición real.</p>
+    <h2>Un programa de investigación en curso</h2>
+    <p class="lede" style="margin-top:22px">La plataforma está construida y calibrada con una medición de campo. Lo que sigue es medir más, pasar al laboratorio y llegar a un piloto.</p>
     <div class="status">
-      <article><h3><i style="background:#2f8f6b"></i>Hecho</h3><ul><li>Simulador de cobertura en 2D y 3D sobre la planta de un penal</li><li>Red celular virtual en 5G, 4G y 2G con teléfonos virtuales</li><li>Centro de control con alertas, casos y auditoría</li></ul></article>
+      <article><h3><i style="background:#2f8f6b"></i>Hecho</h3><ul><li>Simulador de cobertura en 2D y 3D, con todas las bandas y operadores</li><li>Red celular virtual en 5G, 4G y 2G con teléfonos virtuales</li><li>Centro de control con alertas, casos, auditoría y vista nacional</li><li>Detección de wifi no autorizado y estudio de internet satelital</li><li>Alerta temprana de drones, solo por escucha</li></ul></article>
       <article><h3><i style="background:#2a7fb8"></i>Medido</h3><ul><li>La señal real de un operador alrededor de un penal urbano, en un recorrido a pie</li><li>Con esa medida se calibró la simulación</li></ul></article>
-      <article><h3><i style="background:#f0a224"></i>Pendiente</h3><ul><li>Medir a los demás operadores</li><li>Teléfonos reales en un laboratorio blindado</li><li>Un piloto con un operador aliado y los permisos de espectro del caso</li></ul></article>
+      <article><h3><i style="background:#f0a224"></i>Lo que sigue</h3><ul><li>Medir a los demás operadores</li><li>Teléfonos reales en un laboratorio blindado</li><li>Un piloto con un operador aliado y los permisos de espectro del caso</li></ul></article>
     </div>
   </div>
 </section>
@@ -387,11 +413,11 @@
       </article>
       <article class="tile">
         <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="400" height="440" fill="#13283a"/><g fill="none" stroke="#2c6370" stroke-width="1.5"><path d="M-40 150Q200 20 440 150M-40 210Q200 80 440 210M-40 270Q200 140 440 270"/></g><g fill="#f0a224"><rect x="96" y="84" width="16" height="8"/><rect x="286" y="96" width="16" height="8"/><rect x="190" y="60" width="16" height="8"/></g><g stroke="#f0a224" stroke-width="1.5" stroke-dasharray="4 6" fill="none"><path d="M104 92L196 300M198 68L200 300M294 104L204 300"/></g><path d="M170 312a30 12 0 0 0 60 0z" fill="#e8f1f3"/><path d="M200 312v34" stroke="#e8f1f3" stroke-width="4"/></svg>
-        <div><h3>Internet satelital</h3><p>No pasa por la red celular. Estudiamos cómo detectar su wifi, dónde podría funcionar una antena y qué pedirle al operador satelital.</p></div>
+        <div><h3>Internet satelital</h3><p>No pasa por la red celular. Detectamos y ubicamos su wifi, señalamos dónde una antena tendría cielo abierto y preparamos la solicitud al operador satelital, que es quien puede negar el servicio.</p></div>
       </article>
       <article class="tile">
-        <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="400" height="440" fill="#0a2a33"/><path d="M-10 250L150 236L410 262V440H-10z" fill="#0d2e37"/><path d="M-10 250L150 236L410 262" stroke="#e8f1f3" stroke-width="2.5" fill="none"/><path d="M40 60Q170 40 232 132" stroke="#f0a224" stroke-width="2" stroke-dasharray="5 7" fill="none"/><g stroke="#e8f1f3" stroke-width="3" fill="none" stroke-linecap="round"><path d="M216 122l32 20M248 122l-32 20"/><path d="M206 120h20M238 120h20M206 144h20M238 144h20"/></g><circle cx="232" cy="132" r="5" fill="#f0a224"/><g fill="none" stroke="#f0a224" stroke-width="1.5"><circle cx="232" cy="132" r="26"/><circle cx="232" cy="132" r="48" opacity=".5"/></g><g fill="#e8f1f3"><circle cx="150" cy="236" r="5"/><circle cx="330" cy="254" r="5"/><circle cx="30" cy="247" r="5"/></g></svg>
-        <div><small>En preparación</small><h3>Drones</h3><p>Detección y localización pasiva de drones y de su piloto sobre cárceles e infraestructura crítica. Solo detección.</p></div>
+        <img src="img/vuelo_dron.jpg" alt="Vista en tres dimensiones de un vuelo simulado: la trayectoria de un dron sobre el terreno, hasta el muro" loading="lazy" style="object-position:40% 50%">
+        <div><h3>Drones</h3><p>Alerta temprana por escucha: receptores en el muro oyen el enlace de radio de un dron, dan aviso y levantan la alarma cuando su rumbo lleva al muro. Solo detección: no se interfiere ni se derriba.</p></div>
       </article>
     </div>
   </div>
@@ -401,7 +427,7 @@
   <div class="wrap">
     <div>
       <h2>Lo mostramos funcionando</h2>
-      <p>Si trabaja en una entidad del sector, en un operador o en una universidad, le mostramos el prototipo en una videollamada de 20 a 30 minutos.</p>
+      <p>Si trabaja en una entidad del sector, en un operador o en una universidad, le mostramos la plataforma funcionando en una videollamada de 20 a 30 minutos.</p>
     </div>
     <a class="btn" href="https://lnkd.in/p/eKT7kUPs" rel="noopener">Escribir por LinkedIn</a>
   </div>
@@ -417,7 +443,7 @@
       </div>
       <div>
         <h4>Esta página</h4>
-        <ul><li><a href="#problema">El problema</a></li><li><a href="#servicios">Qué hacemos</a></li><li><a href="#enfoque">Cómo funciona</a></li><li><a href="#estado">Estado</a></li></ul>
+        <ul><li><a href="#problema">El problema</a></li><li><a href="#servicios">Qué hacemos</a></li><li><a href="#plataforma">La plataforma</a></li><li><a href="#estado">Avance</a></li></ul>
       </div>
       <div>
         <h4>Líneas de trabajo</h4>
